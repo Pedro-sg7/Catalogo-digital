@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Catálogo Digital</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Catálogo Digital</h1>
+    </header>
+
+    <div class="opcoes-topo">
+        <button id="sacola-btn" class="opcao-topo-btn">🛍️ Sacola <span id="sacola-contador">0</span></button>
+        <button id="contato-btn" class="opcao-topo-btn">📞 Contato</button>
+    </div>
+
+    <div class="categorias"></div>
+    <main class="catalogo" id="catalogo"></main>
+
+    <aside id="sacola" class="sacola oculto" aria-hidden="true">
+        <h2>Minha Sacola</h2>
+
+        <div class="parcelamento">
+            <label for="select-parcela">Parcelar em:</label>
+            <select id="select-parcela">
+                <option value="1">1x sem juros</option>
+                <option value="2">2x sem juros</option>
+                <option value="3">3x sem juros</option>
+            </select>
+        </div>
+
+        <ul id="sacola-lista"></ul>
+        <div id="sacola-total"></div>
+        <div id="sacola-parcelas"></div>
+
+        <div class="sacola-botoes">
+            <button id="enviar-sacola">📱 Enviar Pedido</button>
+            <button id="comprar-sacola">💳 Comprar</button>
+            <button id="fechar-sacola">✕ Fechar</button>
+        </div>
+    </aside>
+
+    <!-- Modal de contato -->
+    <div id="contato-modal" class="contato-modal oculto" aria-hidden="true">
+        <div class="contato-conteudo">
+            <h2>Contato</h2>
+            <p>Fale conosco pelo WhatsApp:</p>
+            <a id="contato-whatsapp" target="_blank" rel="noopener" href="https://wa.me/5589981327613">WhatsApp: (89) 98132-7613</a>
+            <button id="fechar-contato" class="btn-fechar-contato">Fechar</button>
+        </div>
+    </div>
+
+    <script src="produtos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
