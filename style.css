@@ -1,0 +1,758 @@
+/* Reset e estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f7f7f7;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    color: #fff;
+    padding: 32px 0;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(39,174,96,0.15);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+    letter-spacing: 1px;
+}
+
+/* Opções do topo */
+.opcoes-topo {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.opcao-topo-btn {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: 1.1em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+/* Categorias */
+.categorias {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.categoria-btn {
+    background: #fff;
+    border: 2px solid #27ae60;
+    color: #27ae60;
+    border-radius: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.categoria-btn:hover,
+.categoria-btn:focus {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+.categoria-btn.ativa {
+    background: #27ae60;
+    color: #fff;
+    border-color: #27ae60;
+}
+
+/* Catálogo */
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 32px;
+    padding: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Cards */
+.card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(39,174,96,0.15);
+}
+
+.card img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.nome-produto {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+    margin: 12px 0;
+    text-align: center;
+}
+
+.descricao-produto {
+    color: #666;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.preco {
+    color: #27ae60;
+    font-size: 1.3em;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.adicionar-sacola {
+    background: #27ae60;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: auto;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-produto {
+    background: white;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    animation: modalEntrada 0.3s ease-out;
+}
+
+@keyframes modalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    color: #2c3e50;
+    font-size: 1.4em;
+    margin: 0;
+}
+
+.btn-fechar {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    color: #e74c3c;
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.2s;
+}
+
+.btn-fechar:hover {
+    transform: scale(1.1);
+}
+
+.modal-content {
+    padding: 24px;
+}
+
+.produto-preview {
+    text-align: center;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.produto-preview img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.produto-preview img:hover {
+    transform: scale(1.05);
+}
+
+.preco-modal {
+    color: #27ae60;
+    font-size: 1.4em;
+    font-weight: bold;
+    margin: 16px 0 0 0;
+}
+
+.campo-selecao {
+    margin-bottom: 24px;
+}
+
+.campo-selecao label {
+    display: block;
+    color: #2c3e50;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.tamanhos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn-tamanho {
+    padding: 12px;
+    border: 2px solid #27ae60;
+    background: white;
+    color: #27ae60;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.btn-tamanho:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(39,174,96,0.2);
+}
+
+.btn-tamanho.ativo {
+    background: #27ae60;
+    color: white;
+}
+
+.quantidade-controle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 12px;
+    justify-content: center;
+}
+
+.btn-qtd {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #27ae60;
+    background: white;
+    color: #27ae60;
+    border-radius: 10px;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-qtd:hover {
+    background: #27ae60;
+    color: white;
+}
+
+.quantidade-controle input {
+    width: 60px;
+    text-align: center;
+    font-size: 1.2em;
+    padding: 8px;
+    border: 2px solid #27ae60;
+    border-radius: 8px;
+    background: white;
+}
+
+.modal-footer {
+    padding: 20px;
+    border-top: 1px solid #eee;
+    text-align: right;
+}
+
+.btn-confirmar {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-confirmar:hover {
+    background: #219a52;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(39,174,96,0.2);
+}
+
+/* Estilos da Sacola */
+.sacola {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 400px;
+    height: 100vh;
+    background: #fff;
+    padding: 32px;
+    box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+    transform: translateX(0);
+    transition: transform 0.3s;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.sacola.oculto {
+    transform: translateX(100%);
+}
+
+.sacola h2 {
+    color: #27ae60;
+    margin: 0 0 24px 0;
+    font-size: 1.8em;
+}
+
+#sacola-lista {
+    margin-bottom: 24px;
+}
+
+#sacola-lista li {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-sacola {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.btn-remover {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.sacola-total-valor {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 1.2em;
+}
+
+.sacola-botoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.sacola-botoes button {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+#enviar-sacola, #comprar-sacola {
+    background: #27ae60;
+    color: #fff;
+}
+
+#fechar-sacola {
+    background: #e74c3c;
+    color: #fff;
+}
+
+/* Estilos do Modal de Contato */
+.contato-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.contato-modal.oculto {
+    display: none;
+}
+
+.contato-conteudo {
+    background: #fff;
+    padding: 32px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.contato-whatsapp {
+    display: inline-block;
+    background: #25d366;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 12px;
+    margin: 16px 0;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.contato-whatsapp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37,211,102,0.2);
+}
+
+.contato-email {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.btn-fechar-contato {
+    background: #e74c3c;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+/* Responsividade */
+@media (max-width: 1100px) {
+    .catalogo {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sacola {
+        width: 100%;
+    }
+    
+    .modal-produto {
+        width: 95%;
+    }
+}
+
+@media (max-width: 480px) {
+    .catalogo {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 16px;
+    }
+    
+    .card img {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+/* Estilos adicionais para o rodapé */
+footer {
+    background: #27ae60;
+    color: #fff;
+    padding: 32px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-conteudo {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.footer-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1em;
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #2ecc71;
+}
+
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.footer-social a {
+    color: #fff;
+    font-size: 1.5em;
+    transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+    color: #2ecc71;
+}
+
+.footer-cep {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.9em;
+    color: #fff;
+    text-align: center;
+}
+
+/* Estilos para o botão flutuante */
+.btn-flutuante {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(39,174,96,0.2);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+}
+
+.btn-flutuante:hover {
+    transform: translateY(-4px);
+}
+
+/* Estilos para animações de entrada */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.fade-entrar {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.slide-entrar {
+    animation: slideIn 0.5s ease-out;
+}
+
+/* Ajustes finais */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+button {
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+}
+
+/* Bordas cinza para todos os botões */
+button,
+.opcao-topo-btn,
+.categoria-btn,
+.adicionar-sacola,
+.btn-quantidade,
+.btn-tamanho,
+.btn-adicionar,
+.btn-cancelar,
+.remover-sacola,
+.sacola-botoes button {
+    border: 2px solid #bdbdbd; /* cinza */
+    box-sizing: border-box;
+}
+
+/* Ajuste para manter estilos visuais (gradientes/sombras) e melhorar contraste ao focar */
+.opcao-topo-btn,
+.adicionar-sacola,
+.btn-adicionar {
+    /* mantêm background original; somente a borda foi adicionada */
+}
+
+button:focus,
+button:hover,
+.opcao-topo-btn:focus,
+.opcao-topo-btn:hover,
+.adicionar-sacola:focus,
+.adicionar-sacola:hover,
+.btn-tamanho:focus,
+.btn-tamanho:hover {
+    outline: none;
+    border-color: #9e9e9e;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.parcelamento {
+    margin-bottom: 20px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.parcelamento label {
+    display: block;
+    margin-bottom: 8px;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.parcelamento select {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #27ae60;
+    border-radius: 6px;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+#sacola-parcelas {
+    margin-top: 12px;
+    padding: 12px;
+    background: #e8f5e9;
+    border-radius: 8px;
+    color: #27ae60;
+    font-weight: 500;
+    text-align: center;
+}
